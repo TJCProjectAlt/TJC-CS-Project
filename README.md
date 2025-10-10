@@ -1,4 +1,7 @@
 <h1 align="center">Project: Barony DLC Unlocker</h1>
 <h3 align="center">Simple educational sample for a DLL unlocker. Use at your own risk.</h3>
 
-Video : https://www.mediafire.com/file/q3onjp7kx0c3wgj/video.mp4/file
+- Video : https://www.mediafire.com/file/q3onjp7kx0c3wgj/video.mp4/file
+
+<h3 align="center">Notes.</h3>
+- Game saves also have their own check.
