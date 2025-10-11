@@ -6,8 +6,13 @@
 </p>
 
 
-<h3 align="center">Notes.</h3>
+<h3 align="center">Notes</h3>
 <p align="center">
-- Game saves also have their own check.
+- There are other checks in place.
 </p>
 
+
+<h3 align="center">Extra</h3>
+<p align="center">
+This public project is intentionally unreliable.
+</p>
