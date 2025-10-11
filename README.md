@@ -8,7 +8,7 @@
 
 <h3 align="center">Notes</h3>
 <p align="center">
-- There are other checks in place.
+There are other checks in place.
 </p>
 
 
