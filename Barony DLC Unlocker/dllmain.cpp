@@ -1,8 +1,7 @@
-// dllmain.cpp : Defines the entry point for the DLL application.
 #include "pch.h"
 #include "mem.h"
 
-HMODULE hModule = nullptr;
+HMODULE DLLhModule = nullptr;
 
 const uintptr_t moduleBase = (uintptr_t)GetModuleHandle(L"barony.exe");
 
@@ -12,13 +11,15 @@ const uintptr_t sendToServer = (uintptr_t)(moduleBase + 0x86A067); // 0x14086A06
 
 bool patchToggle = false;
 
+
+// Actions we perform when this is used
 DWORD WINAPI HackThread(LPVOID lpReserved)
 {
     AllocConsole();
     FILE* f;
     freopen_s(&f, "CONOUT$", "w", stdout);
 
-    std::cout << "\t==== DLC Unlocker attached! ====\n\n";
+    std::cout << "==== DLC Unlocker attached! ====\n\n";
     std::cout << "Press Numpad 0 to toggle the patch.\nPress DEL to kill.\n\n";
 
 
@@ -43,14 +44,21 @@ DWORD WINAPI HackThread(LPVOID lpReserved)
         }
         if (GetAsyncKeyState(VK_DELETE) & 1)
             break;
+        Sleep(25);
     }
+
+    /* 
+    =CLEAN UP=
+    Free everything, and detach DLL from module. */
 
     fclose(f);
     FreeConsole();
-    FreeLibraryAndExitThread(hModule, 0);
+    FreeLibraryAndExitThread(DLLhModule, 0);
     return 0;
 }
 
+
+// DLL entry
 
 BOOL APIENTRY DllMain(HMODULE hModule,
     DWORD  ul_reason_for_call,
@@ -61,9 +69,9 @@ BOOL APIENTRY DllMain(HMODULE hModule,
     {
     case DLL_PROCESS_ATTACH:
     {
+        DLLhModule = hModule;
         DisableThreadLibraryCalls(hModule);
-        //HANDLE hThread = nullptr;
-        CloseHandle(CreateThread(nullptr, 0, (LPTHREAD_START_ROUTINE)HackThread, hModule, 0, nullptr));
+        CloseHandle(CreateThread(nullptr, 0, (LPTHREAD_START_ROUTINE)HackThread, hModule, 0, nullptr)); // Create our thread and close when done
     }
     case DLL_THREAD_ATTACH:
     case DLL_THREAD_DETACH:
