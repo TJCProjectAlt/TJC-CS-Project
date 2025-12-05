@@ -72,9 +72,12 @@ BOOL APIENTRY DllMain(HMODULE hModule,
         DLLhModule = hModule;
         DisableThreadLibraryCalls(hModule);
         CloseHandle(CreateThread(nullptr, 0, (LPTHREAD_START_ROUTINE)HackThread, hModule, 0, nullptr)); // Create our thread and close when done
+        break;
     }
     case DLL_THREAD_ATTACH:
+        break;
     case DLL_THREAD_DETACH:
+        break;
     case DLL_PROCESS_DETACH:
         break;
     }
